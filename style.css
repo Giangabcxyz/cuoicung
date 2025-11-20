@@ -1,0 +1,324 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+}
+
+/* Các trang */
+.page {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s;
+}
+
+#page2 { opacity: 0; pointer-events: none; }
+
+/* Tiêu đề */
+h1 {
+    color: white;
+    text-align: center;
+    text-shadow: 0 0 10px #fff;
+}
+
+/* Vịt rơi */
+.duck-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+.duck {
+    width: 80px;
+    height: 80px;
+    background-image: url('images/duck.png'); /* vịt cute */
+    background-size: cover;
+    position: absolute;
+    top: -100px;
+    animation: fall 5s linear infinite;
+}
+.duck:nth-child(2) { left: 30%; animation-duration: 6s; }
+.duck:nth-child(3) { left: 60%; animation-duration: 7s; }
+
+@keyframes fall {
+    0% { transform: translateY(-100px); }
+    100% { transform: translateY(100vh); }
+}
+
+/* Nút chuyển trang */
+button {
+    margin-top: 30px;
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #ff6b6b;
+    color: white;
+}
+
+/* Tuyết rơi */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 14px;
+    animation: snowFall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes snowFall {
+    to { transform: translateY(120vh); opacity: 0; }
+}
+
+.image-row {
+    display: flex;
+    justify-content: center; /* căn giữa hàng ảnh */
+    gap: 20px; /* khoảng cách giữa các ảnh */
+    margin-top: 30px;
+}
+
+.image-box {
+    background: rgba(255, 255, 255, 0.9); /* nền trắng mờ cute */
+    border: 2px dashed #ff6b6b;           /* viền cute màu hồng */
+    border-radius: 15px;                  /* bo góc mềm mại */
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+.image-box {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px dashed #ff6b6b;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    text-align: center;
+    font-family: 'Pacifico', cursive; /* font cute */
+    color: #e63946; /* màu hồng đỏ dễ thương */
+    font-size: 18px;
+}
+
+.image-row{
+    margin-top: 14%;
+}
+.image-box img {
+    display: block;
+    width: 100px;  /* chỉnh kích thước ảnh */
+    height: auto;
+    border-radius: 10px;
+}
+
+
+/* Hiệu ứng hover dễ thương */
+.image-box:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+.image-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 14%;
+    transition: all 0.5s ease; /* chuyển mượt */
+}
+
+.image-box {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px dashed #ff6b6b;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.5s;
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    color: #e63946;
+    font-size: 18px;
+    cursor: pointer;
+}
+/* style.css */
+
+/* Reset cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pacifico', cursive;
+}
+
+body {
+    background-color: #fff0f5;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+}
+
+.page {
+    display: none; /* ẩn các trang ban đầu, show bằng JS */
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1em;
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1em;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* Duck container */
+.duck-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.duck {
+    width: 50px;
+    height: 50px;
+    background-color: yellow;
+    border-radius: 50%;
+}
+
+/* Hàng ảnh */
+.image-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.image-box {
+    width: 45%;
+    background-color: #ffe4e1;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.image-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+/* Video */
+.background-video {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5em;
+    }
+
+    p {
+        font-size: 0.9em;
+    }
+
+    .image-box {
+        width: 90%;
+    }
+
+    .duck {
+        width: 40px;
+        height: 40px;
+    }
+
+    button {
+        font-size: 0.9em;
+        padding: 8px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.2em;
+    }
+
+    p {
+        font-size: 0.85em;
+    }
+
+    .duck {
+        width: 30px;
+        height: 30px;
+    }
+
+    button {
+        font-size: 0.8em;
+        padding: 6px 12px;
+    }
+}
+.image-box img {
+    width: 100%;   /* chiếm 100% chiều ngang của .image-box */
+    height: auto;  /* tự điều chỉnh tỉ lệ */
+    display: block;
+    border-radius: 10px;
+}
+.image-row {
+    display: flex;
+    flex-wrap: wrap;  /* xuống dòng khi quá nhỏ */
+    justify-content: center;
+    gap: 10px;
+}
+.image-box {
+    flex: 1 1 45%;    /* co dãn, tối thiểu 45% */
+    max-width: 200px; /* giới hạn tối đa để không quá to */
+    margin-bottom: 10px;
+}
+.background-video {
+    width: 100%;     /* luôn chiếm 100% container */
+    height: auto;    /* giữ tỉ lệ */
+    max-width: 300px; 
+    border-radius: 20px;
+}
+.page {
+    display: none;  /* ẩn tất cả page */
+}
+
+.page.active {
+    display: block; /* chỉ hiện page có class active */
+}
+.image-row {
+    display: flex;
+    flex-wrap: wrap; /* ảnh xuống dòng khi màn hình nhỏ */
+    justify-content: center;
+    gap: 10px;
+}
+.image-box {
+    flex: 1 1 45%;  /* co dãn theo màn hình */
+    max-width: 200px;
+}
